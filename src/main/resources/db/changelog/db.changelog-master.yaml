@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: classpath:db/changelog/changesets/0001-create-products.yaml
+  - include:
+      file: classpath:db/changelog/changesets/0002-create-movements.yaml

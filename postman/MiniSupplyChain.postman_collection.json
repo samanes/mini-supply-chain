@@ -1,0 +1,31 @@
+{
+  "info": {"name": "Mini Supply Chain", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item": [
+    {
+      "name": "Register Product",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Authorization","value":"Basic YXBpOnNlY3JldA=="}],
+        "url": {"raw": "http://localhost:8080/api/v1/products", "host": ["http","localhost"], "port": "8080", "path": ["api","v1","products"]},
+        "body": {"mode": "raw", "raw": "{\n  \"id\": \"00000000-0000-0000-0000-000000000001\",\n  \"type\": \"FOOD\",\n  \"manufacturingDate\": \"2025-08-01\",\n  \"origin\": \"NL\"\n}"}
+      }
+    },
+    {
+      "name": "Log Movement",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Authorization","value":"Basic YXBpOnNlY3JldA=="}],
+        "url": {"raw": "http://localhost:8080/api/v1/movements", "host": ["http","localhost"], "port": "8080", "path": ["api","v1","movements"]},
+        "body": {"mode": "raw", "raw": "{\n  \"productId\": \"00000000-0000-0000-0000-000000000001\",\n  \"fromLocation\": \"Warehouse A\",\n  \"toLocation\": \"Hub B\",\n  \"movedAt\": \"2025-09-18T10:00:00Z\"\n}"}
+      }
+    },
+    {
+      "name": "Get History",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Basic YXBpOnNlY3JldA=="}],
+        "url": {"raw": "http://localhost:8080/api/v1/movements/00000000-0000-0000-0000-000000000001?page=0&size=20"}
+      }
+    }
+  ]
+}

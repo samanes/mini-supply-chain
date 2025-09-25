@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0001-create-products
+      author: you
+      changes:
+        - createTable:
+            tableName: products
+            columns:
+              - column: { name: id, type: UUID, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: type, type: VARCHAR(64), constraints: { nullable: false } }
+              - column: { name: manufacturing_date, type: DATE, constraints: { nullable: false } }
+              - column: { name: origin, type: VARCHAR(128), constraints: { nullable: false } }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, defaultValueComputed: now() }
+              - column: { name: version, type: INT, defaultValueNumeric: 0, constraints: { nullable: false } }
+        - createIndex:
+            tableName: products
+            indexName: idx_products_type
+            columns:
+              - column: { name: type }
